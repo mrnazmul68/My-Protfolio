@@ -1,0 +1,115 @@
+.hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 0 30px;
+}
+
+.hero img {
+    height: 45vh;
+    margin-top: 8vh;
+    margin-bottom: 5vh;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    background: linear-gradient(white, white) padding-box,
+                linear-gradient(270deg, rgb(93, 93, 231) 3.06%, tomato 102.9%) border-box;
+    transition: 0.4s ease;
+}
+
+.hero img:hover {
+    background: linear-gradient(white, white) padding-box,
+                linear-gradient(270deg, tomato 3.06%, rgb(93, 93, 231) 102.9%) border-box;
+}
+
+.hero h1 {
+    text-align: center;
+    margin: 2vh;
+    font-size: 5vmax;
+}
+
+.hero p {
+    text-align: center;
+    margin: 2vh;
+}
+
+.hero h1 span {
+    background: linear-gradient(270deg, rgb(93, 93, 231) 3.06%, tomato 102.9%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 3vh;
+    gap: 3vw;
+    cursor: pointer;
+}
+
+.connect-with-me {
+    padding: 20px 40px;
+    border-radius: 33px;
+    background: linear-gradient(270deg, rgb(93, 93, 231) 3.06%, tomato 102.9%);
+    font-weight: bold;
+    border: 2px solid transparent;
+    transition: 0.4s ease;
+}
+
+.connect-with-me:hover {
+    background: transparent;
+    border: 2px solid white;
+}
+
+.my-resume {
+    padding: 20px 60px;
+    border-radius: 33px;
+    border: 2px solid white;
+    font-weight: bold;
+    transition: 0.4s ease;
+}
+
+.my-resume:hover {
+    border: 2px solid rgb(34, 110, 198);
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+
+@media (max-width: 768px) {
+    .hero {
+        margin: 0 20px;
+        margin-top: 40px;
+    }
+
+    .hero img {
+        height: 200px; /* Fixed size for mobile so it doesn't vanish */
+        width: 200px;
+        margin-top: 30px;
+    }
+
+    .hero h1 {
+        font-size: 35px; /* Better scale for mobile screens */
+        line-height: 1.2;
+    }
+
+    .hero p {
+        font-size: 16px;
+        line-height: 1.5;
+        margin: 15px 10px;
+    }
+
+    .buttons {
+        flex-direction: column; /* Stack buttons on small screens */
+        gap: 20px;
+        width: 100%;
+    }
+
+    .connect-with-me, .my-resume {
+        padding: 15px 0;
+        width: 250px; /* Uniform width for better look */
+        text-align: center;
+        font-size: 16px;
+    }
+}

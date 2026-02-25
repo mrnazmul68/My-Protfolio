@@ -1,0 +1,26 @@
+.footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 5vh 9vw; /* top-bottom + side margins consistent with other sections */
+    background-color: #111; /* optional: dark background */
+    box-sizing: border-box;
+}
+
+.footer hr {
+    width: 100%; /* stretch the hr */
+    max-width: 600px; /* optional: limit max width */
+    background-color: white;
+    height: 4px; /* slightly thinner */
+    border: none;
+    border-radius: 2px;
+    margin-bottom: 2rem;
+}
+
+.footer h2 {
+    font-size: 1rem;
+    opacity: 0.4;
+    text-align: center;
+    margin: 0;
+}

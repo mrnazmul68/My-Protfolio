@@ -1,0 +1,107 @@
+.works {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 9vw; 
+}
+
+.all_works {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem; 
+    width: 100%; 
+    margin-bottom: 15vh;
+}
+
+.project img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.works_tittle {
+    margin: 20vh;
+    position: relative;
+}
+
+.works_tittle h1 {
+    font-size: 3.5rem;
+    padding: 0 30px;
+    font-weight: bold;
+}
+
+.works_tittle img {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    z-index: -1;
+    height: 3rem;
+}
+
+.project {
+    transition: 0.4s ease;
+}
+
+.project:hover {
+    transform: scale(1.07);
+    border: 4px solid blueviolet;
+    border-radius: 12px;
+}
+
+button {
+    display: block;
+    padding: 3vh 3vw;
+    border-radius: 50px;
+    background: transparent;
+    border: 2px solid white;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: white;
+    cursor: pointer;
+    transition: 0.4s ease;
+}
+
+button:hover {
+    border: 2px solid tomato;
+    color: tomato;
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+
+@media (max-width: 768px) {
+    .works {
+        margin: 0 5vw;
+    }
+
+    .works_tittle {
+        margin: 80px 0; /* Reduced margin from 20vh */
+    }
+
+    .works_tittle h1 {
+        font-size: 2.2rem; /* Scaled down text */
+        padding: 0 15px;
+        text-align: center;
+    }
+
+    .works_tittle img {
+        height: 2rem; /* Scaled down pattern */
+        right: 0;
+    }
+
+    .all_works {
+        grid-template-columns: 1fr; /* Stack projects vertically */
+        gap: 1.5rem;
+        margin-bottom: 40px;
+    }
+
+    .project:hover {
+        transform: none; /* Scaling can feel jittery on touch screens */
+        border-width: 2px;
+    }
+
+    button {
+        padding: 15px 40px; /* Fixed padding for better button look on mobile */
+        font-size: 1rem;
+        margin-bottom: 60px;
+    }
+}

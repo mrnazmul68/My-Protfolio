@@ -1,0 +1,109 @@
+.service {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 9vw;
+}
+
+.service_tittle {
+  position: relative;
+  margin: 18vh 0;
+}
+
+.service_tittle h1 {
+  font-size: 3.5rem;
+  padding: 0 30px;
+  font-weight: bold;
+}
+
+.service_tittle img {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  z-index: -1;
+  height: 3rem;
+}
+
+.all_service_container {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 40px;
+}
+
+.container {
+  border: 2px solid white;
+  display: flex;
+  border-radius: 9px;
+  gap: 10px;
+  padding: 20px;
+  flex-direction: column;
+  background-color: rgb(38, 33, 33);
+  cursor: pointer;
+  transition: 0.5s ease;
+}
+
+.container h1 {
+  background: linear-gradient(270deg, rgb(197, 20, 117) 50.07%, tomato 90.25%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.container p {
+  font-size: 1.4rem;
+  margin-bottom: 7vh;
+}
+
+.container button {
+  font-size: 1.4rem;
+  text-align: start;
+  background: transparent;
+  border: none;
+  color: white;
+}
+
+.container:hover {
+  background: linear-gradient(270deg, rgb(58, 24, 19) , rgb(39, 72, 86));
+  transform: scale(1.07);
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+
+@media (max-width: 768px) {
+  .service {
+    margin: 0 5vw;
+  }
+
+  .service_tittle {
+    margin: 60px 0; /* Reduced margin for mobile */
+  }
+
+  .service_tittle h1 {
+    font-size: 2.5rem;
+    padding: 0 15px;
+  }
+
+  .service_tittle img {
+    height: 2rem;
+  }
+
+  .all_service_container {
+    grid-template-columns: 1fr; /* Stack cards vertically */
+    gap: 20px;
+    width: 100%;
+  }
+
+  .container p {
+    font-size: 1.1rem;
+    margin-bottom: 20px; /* Reduced gap for mobile */
+  }
+
+  .container h1 {
+    font-size: 1.8rem;
+  }
+
+  .container:hover {
+    transform: none; /* Scale is often buggy on touch */
+  }
+}
