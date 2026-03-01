@@ -3,13 +3,22 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    margin: 0 30px;
+    margin: 0 auto; /* Centered */
+    padding: 0 20px;
+    max-width: 1200px; /* Prevents text from stretching too wide on huge monitors */
+    min-height: 100vh; /* Ensures it fills the screen */
+    text-align: center;
+    overflow-x: hidden; /* Prevent horizontal scroll from animations */
 }
 
 .hero img {
-    height: 45vh;
-    margin-top: 8vh;
-    margin-bottom: 5vh;
+    height: 40vh;
+    max-height: 350px; /* Limits size on desktop */
+    min-height: 200px; /* Ensures it doesn't get too small */
+    aspect-ratio: 1/1; /* Keeps it a perfect circle */
+    object-fit: cover;
+    margin-top: 5vh;
+    margin-bottom: 4vh;
     border-radius: 50%;
     border: 2px solid transparent;
     background: linear-gradient(white, white) padding-box,
@@ -23,14 +32,16 @@
 }
 
 .hero h1 {
-    text-align: center;
-    margin: 2vh;
-    font-size: 5vmax;
+    margin: 2vh 0;
+    font-size: clamp(2rem, 5vw, 4.5rem); /* Dynamically scales between 2rem and 4.5rem */
+    line-height: 1.2;
 }
 
 .hero p {
-    text-align: center;
-    margin: 2vh;
+    margin: 2vh auto;
+    max-width: 600px; /* Keeps text readable */
+    font-size: clamp(1rem, 1.2vw, 1.25rem);
+    line-height: 1.6;
 }
 
 .hero h1 span {
@@ -42,74 +53,74 @@
 
 .buttons {
     display: flex;
+    flex-wrap: wrap; /* Allows wrapping if screen is very narrow */
     justify-content: center;
     align-items: center;
-    margin: 3vh;
-    gap: 3vw;
+    margin-top: 4vh;
+    gap: 20px;
+}
+
+.connect-with-me, .my-resume {
+    padding: 18px 45px;
+    border-radius: 50px;
+    font-weight: 600;
     cursor: pointer;
+    transition: 0.4s ease;
+    white-space: nowrap; /* Prevents text from breaking inside buttons */
 }
 
 .connect-with-me {
-    padding: 20px 40px;
-    border-radius: 33px;
     background: linear-gradient(270deg, rgb(93, 93, 231) 3.06%, tomato 102.9%);
-    font-weight: bold;
+    color: white;
     border: 2px solid transparent;
-    transition: 0.4s ease;
 }
 
 .connect-with-me:hover {
     background: transparent;
-    border: 2px solid white;
+    border: 2px solid #5d5de7;
+    color: inherit;
 }
 
 .my-resume {
-    padding: 20px 60px;
-    border-radius: 33px;
-    border: 2px solid white;
-    font-weight: bold;
-    transition: 0.4s ease;
+    border: 2px solid #333; /* Darker border for better visibility */
 }
 
 .my-resume:hover {
-    border: 2px solid rgb(34, 110, 198);
+    border: 2px solid rgb(93, 93, 231);
+    background-color: rgba(93, 93, 231, 0.05);
 }
 
-/* --- MOBILE RESPONSIVENESS --- */
+/* --- RESPONSIVE BREAKPOINTS --- */
 
 @media (max-width: 768px) {
     .hero {
-        margin: 0 20px;
-        margin-top: 40px;
+        padding-top: 20px;
     }
 
     .hero img {
-        height: 200px; /* Fixed size for mobile so it doesn't vanish */
-        width: 200px;
-        margin-top: 30px;
-    }
-
-    .hero h1 {
-        font-size: 35px; /* Better scale for mobile screens */
-        line-height: 1.2;
-    }
-
-    .hero p {
-        font-size: 16px;
-        line-height: 1.5;
-        margin: 15px 10px;
+        height: 180px;
+        width: 180px;
+        min-height: auto;
     }
 
     .buttons {
-        flex-direction: column; /* Stack buttons on small screens */
-        gap: 20px;
+        flex-direction: column;
         width: 100%;
     }
 
     .connect-with-me, .my-resume {
+        width: 100%;
+        max-width: 280px;
         padding: 15px 0;
-        width: 250px; /* Uniform width for better look */
-        text-align: center;
-        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: 28px;
+    }
+    
+    .hero p {
+        font-size: 14px;
     }
 }

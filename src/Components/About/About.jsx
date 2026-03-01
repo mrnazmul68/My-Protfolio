@@ -1,8 +1,8 @@
 import React from "react";
 
 import "./About.css";
-import main_img from '../../assets/main_img.png';
-
+import main_img from "../../assets/main_img.png";
+import { motion } from "framer-motion";
 import theme_pattern from "../../assets/theme_pattern.svg";
 
 import {
@@ -17,7 +17,14 @@ const About = () => {
   return (
     <div id="about" className="about">
       <div className="about_tittle">
-        <h1>About</h1>
+        <motion.h1
+          initial={{ y:5, opacity: 0 }}
+          whileInView={{y:0, opacity: 1 }}
+          viewport={{ once: false }}
+          transition={{ duration: 0.7, delay:0.4, ease:"linear"}}
+        >
+          About
+        </motion.h1>
 
         <img src={theme_pattern} alt="" />
       </div>
@@ -25,21 +32,37 @@ const About = () => {
       <div className="about_sections">
         <div className="about_left">
           <div className="about_pera">
-            <p>
+            <motion.p
+              initial={{ x: -100, opacity: 0 }} // start offscreen
+              whileInView={{ x: 0, opacity: 1 }} // slide in & fade
+              viewport={{ once: false }} // <-- animate every time it comes into view
+              transition={{ duration: 0.5, delay: 0.2 }}
+            >
               I am an experienced Frontend Developer with over a decade of
               professional expertise in the field. Throughout my career, I have
               had the privilege of collaborating with prestigious organizations,
               contributing to their success and growth.
-            </p>
+            </motion.p>
 
-            <p>
+            <motion.p
+              initial={{ x: -100, opacity: 0 }} // start offscreen
+              whileInView={{ x: 0, opacity: 1 }} // slide in & fade
+              viewport={{ once: false }} // <-- animate every time it comes into view
+              transition={{ duration: 0.5, delay: 0.2 }}
+            >
               My passion for frontend development is not only reflected in my
               extensive experience but also in the enthusiasm and dedication I
               bring to each project.
-            </p>
+            </motion.p>
           </div>
 
-          <div className="about_skills">
+          <motion.div
+            initial={{ x: -100, opacity: 0 }} // start offscreen
+            whileInView={{ x: 0, opacity: 1 }} // slide in & fade
+            viewport={{ once: false }} // <-- animate every time it comes into view
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="about_skills"
+          >
             <div className="about_skill">
               <p>
                 <FaHtml5 style={{ color: "#E34F26" }} title="HTML5" />
@@ -96,36 +119,60 @@ const About = () => {
 
               <hr style={{ width: "30%" }} />
             </div>
-          </div>
+          </motion.div>
         </div>
 
-        <div className="about_right">
+        <motion.div
+          initial={{ x: 100, opacity: 0 }} // start offscreen
+          whileInView={{ x: 0, opacity: 1 }} // slide in & fade
+          viewport={{ once: false }} // <-- animate every time it comes into view
+          transition={{ duration: 0.3, delay: 0.2 }}
+          className="about_right"
+        >
           <img src={main_img} alt="" />
-        </div>
+        </motion.div>
       </div>
 
       <div className="achivements">
-        <div className="achivement">
+        <motion.div
+          initial={{ x: -100, opacity: 0 }}
+          whileInView={{ x: 0, opacity: 1 }}
+          viewport={{ once: false }}
+          transition={{ duration: 0.6, ease: "linear", delay: 0.2 }}
+          className="achivement"
+        >
           <h1>6+</h1>
 
           <p>MONTHS OF EXPERIENCE</p>
-        </div>
+        </motion.div>
 
         <hr className="achivement-hr" />
 
-        <div className="achivement">
+        <motion.div
+          initial={{ y: 100, opacity: 0 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          viewport={{ once: false }}
+          transition={{ duration: 0.4, ease: "linear" }}
+          className="achivement"
+        >
           <h1>70+</h1>
 
           <p>PROJECTS COMPLETED</p>
-        </div>
+        </motion.div>
 
         <hr className="achivement-hr" />
 
-        <div className="achivement">
+        <motion.div
+          initial={{ x: 100, opacity: 0 }}
+          whileInView={{ x: 0, opacity: 1 }}
+          viewport={{ once: false }}
+          transition={{ duration: 0.6, ease: "linear", delay: 0.2 }}
+          className="achivement"
+        >
           <h1>14+</h1>
 
           <p>HAPPY CLIENTS</p>
-        </div>
+        </motion.div>
       </div>
     </div>
   );

@@ -179,14 +179,13 @@
 
   .about_sections {
     flex-direction: column-reverse;
-    /* Put text first, image below */
 
     gap: 40px;
   }
 
   .about_right {
     width: 100%;
-    /* Image takes full width on mobile */
+    
   }
 
   .about_left {
@@ -205,14 +204,14 @@
 
   .achivements {
     flex-direction: column;
-    /* Stack stats vertically */
+    
 
     gap: 40px;
   }
 
   .achivement-hr {
     display: none;
-    /* Hide the vertical bars on mobile */
+  
   }
 
   .achivements h1 {

@@ -41,7 +41,7 @@ const Nav = () => {
       </div>
       
 
-      {/* Mobile Toggle Icon */}
+    
       <div className="nav-mob-open" onClick={toggleMenu}>
         {isMobileMenuOpen ? "✕" : "☰"}
       </div>
@@ -83,7 +83,9 @@ const Nav = () => {
         </li>
       </ul>
 
-      <div className="contact-with-me">Contact with me</div>
+      <div className="contact-with-me"><AnchorLink style={{textDecoration:"none", color:"black", fontWeight:"bold"}} href="#contact">
+            <p onClick={() => closeMenu("contact")}>Send Message</p>
+          </AnchorLink></div>
     </div>
   );
 };

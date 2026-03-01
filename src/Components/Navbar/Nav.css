@@ -9,7 +9,6 @@
     
 }
 
-/* Added margin to the logo container for desktop/mobile consistency */
 .navbar_logo {
     position: relative;
     margin-left: 20px; 
@@ -55,16 +54,18 @@
 
 .contact-with-me {
     border-radius: 40px;
-    background: linear-gradient(270deg, orange 0.36%, tomato 102.06%);
-    padding: 15px 25px;
+    background: linear-gradient(270deg, rgb(105, 83, 42) 0.36%, tomato 102.06%);
+    padding: 10px 20px;
     cursor: pointer;
     font-size: 1.1rem;
     transition: 0.4s;
     color: white;
+    
 }
 
 .contact-with-me:hover {
     transform: scale(1.09);
+    background: tomato;
 }
 
 .nav-menu a {
@@ -72,35 +73,35 @@
     color: white;
 }
 
-/* --- MOBILE RESPONSIVENESS --- */
+
 
 .nav-mob-open {
     display: none;
-    font-size: 35px; /* Slightly larger for easier tapping */
+    font-size: 35px; 
     color: white;
     cursor: pointer;
     z-index: 1001;
-    margin-right: 20px; /* Space from the right edge */
+    margin-right: 20px; 
 }
 
 @media (max-width: 768px) {
     .navbar {
         justify-content: space-between;
-        padding: 15px 0; /* Vertical padding */
+        padding: 15px 0; 
     }
 
     .navbar_logo {
-        margin-left: 25px; /* Margin for logo on mobile */
+        margin-left: 25px; 
     }
 
     .nav-mob-open {
         display: block;
         order: 3;
-        margin-right: 25px; /* Margin for hamburger on mobile */
+        margin-right: 25px; 
     }
 
     .navbar_logo h1 {
-        font-size: 2.2rem; /* Adjusted for mobile */
+        font-size: 2.2rem; 
     }
 
     .navbar_logo img {
